@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Idea Maker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script src="https://kit.fontawesome.com/YOUR_FA_KIT.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: black;
+            color: white;
+        }
+        .errorlist li{
+            display: none;
+        }
+        .top-right {
+            position: absolute;
+            font-size: 250%;
+            top: 10px;
+            right: 10px;
+            font-weight: bold;
+            color: white;
+            background: transparent;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .navbar {
+            width: 10%;
+            background-color: black;
+            padding: 10px;
+            height: 100vh;
+            color: white;
+        }
+        .navbar h2{
+            padding-bottom: 25%;
+        }
+        .navbar h2, .navbar a {
+            color: white;
+            
+        }
+        .navbar ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .navbar ul li{
+            margin-top: 15%;
+        }
+        
+        .content {
+            width: 60%;
+            text-align: left;
+            padding: 20px;
+        }
+        .idea-box {
+            background: transparent;
+            color: white;
+            padding: 15px;
+            border: 2px solid white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            position: relative;
+            
+        }
+        .form-container {
+            width: 25%;
+            padding: 20px;
+            background-color: black;
+        }
+        input, textarea {
+            background-color: black;
+            color: white;
+            border: 1px solid white;
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+        input::placeholder, textarea::placeholder {
+            color: white;
+        }
+        button {
+            background-color: white;
+            color: black;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: gray;
+        }
+        .top-right {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-weight: bold;
+            color: white; /* Change color if needed */
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h2>SHV</h2>
+        <ul>
+            <li><a href="#"><i class="fas fa-home"></i></a></li>
+            <li><a href="/"><i class="fas fa-info-circle"></i></a></li>
+            <li><a href="#messages"><i class="fas fa-envelope"></i></a></li>
+            <li><a href="#wistlist"><i class="fas fa-shopping-cart"></i></a></li>
+            <li><a href="#search"><i class="fas fa-search"></i></a></li>
+            <li><a href="/im"><i class="fas fa-plus-circle"></i></a></li>
+        </ul>
+    </div>
+    
+    <div class="content">
+        <h2>Hivision</h2>
+        {% for idea in ideas %}
+            <div class="idea-box">
+                <button class="top-right">♡</button>
+                <h2>{{ idea.name }}</h2>
+                <p>Domain {{ idea.domain }}</p>
+                <p>Estimated Budget : ${{ idea.budget }}</p>
+                <p>{{ idea.overview }}</p>
+                <p>{{ idea.description }}</p>
+            </div>
+        {% endfor %}
+    </div>
+    
+    <div class="form-container">
+        <h2>Submit Your Idea</h2>
+        <form method="post" action="">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Upload</button>
+        </form>
+    </div>
+</body>
+</html>
